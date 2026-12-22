@@ -1,35 +1,37 @@
-# Chakib Belgaid — A living notebook
+# Chakib Belgaid
 
 > Portfolio of Chakib Belgaid, an applied AI and product engineer with a Ph.D. in software engineering. His work covers applied AI, developer tools, and software energy measurement.
 
-The homepage is one guided reading in eight chapters: a left text card over a full-viewport navy night scene, where the same procedural 3D house is drawn as a Sketch, laid out as a Blueprint, built for each project, and in Bloom at Contact. The text is the content. The static HTML is complete semantic content without JavaScript, WebGL or audio; `?view=read` (or `?view=stills`) shows the same page with still images and loads no renderer. English and French are available: the homepage switches with `?lang=en` and `?lang=fr` when JavaScript runs (its static HTML is English), and each case page has a French copy under `/fr/work/<slug>/`. No other language is offered.
+The homepage is a sketched valley in watercolor and ink. Scrolling paddles a red paper canoe down a river, and seven towns are painted as it comes near. Each town stands for one or two projects. The complete text of every project is in the static HTML, without JavaScript, WebGL or audio. The site is in English and in French (under `/fr/`); the writing is in English.
 
-Optional demos run only when the visitor asks for them. The page looks up the current weather from Open-Meteo once per visit for the city its time zone names, and shows the temperature there beside the garden panel's button; pressing it brings that hour, weather and season to the garden. Nothing else is sent anywhere. In the garden panel the visitor can set the hour, a weather preset or live weather from Open-Meteo, and the season, plant up to 24 trees and turn the garden; "Explore the garden" turns and zooms it, with labelled places that link to the chapters. "Show rendering detail", in the carbon tally's panel, charts this page's estimated rendering cost from browser CPU/GPU time and assumed power; it is not a Wattch hardware measurement. On the Whisperbook case page, "Inside Whisperbook" steps through book, chapters, voices and audio, and "Listen" reads two lines with a voice already on the visitor's device; it is a browser illustration and is not the Android narration engine. Sound in the garden is off until its own control turns it on, or until the visitor presses the invitation under Contact's actions, which turns sound on and starts exploring.
+The page looks up the current weather from Open-Meteo once per visit, for the city its time zone names. Nothing else is sent anywhere. Music plays only when asked. A cloud shows an estimate of the visit's carbon cost, computed with co2.js and an assumed device power; it is not a hardware measurement.
 
 Whisperbook is an experimental open-source (MIT) modular Android audiobook reader under the `whisperbook-app` GitHub organization, built with help from Claude Code and Codex. A Kotlin/Compose Android app calls four Rust native processors (`whisperbook-document`, `whisperbook-cast`, `whisperbook-conductor`, `whisperbook-voice`) through JNI and C ABIs, exchanging content-addressed artifacts defined in `whisperbook-contracts`. With SHA-256-verified voice packs installed (Supertonic 3 for English, Piper Siwis and Tom for French), preparation and playback run offline by default; network access is used only when downloading packs, importing an HTTPS link, or routing selected stages to an optional paired self-hosted Companion server (`whisperbook-companion`). For unresolved English dialogue, Cast runs a fine-tuned Ettin 150M speaker ranker (`chakibmed/literary-speaker-attribution-ettin-150m`, trained on 2,628 PDNC scenes from 20 public-domain novels) that abstains as unknown below threshold: 98.6% named-line precision on Pride and Prejudice (31.7% coverage vs 14.6% rules alone), 90.9% strict / 98.5% exploratory revised-surname precision on held-out Dickens (Hard Times + Oliver Twist, 30.6% coverage vs 16.3% rules alone), and 50 right / 0 wrong / 47 unknown on 97 clean cast-eval spans. On a Nothing Phone (3) (SM8735, The Age of Innocence), whole-novel ranking took 80 s on Snapdragon Hexagon NPU (W8A16, 5.8–6.3× faster than CPU at under half peak memory), 127 s on Adreno GPU (fp16 via QNN, 99.96% agreement with CPU, 1.4 GB peak), and 498 s on CPU (fp32 ONNX); on an older OnePlus 6T (Adreno 630), QNN GPU ran ~5.8× slower than CPU. After simpleperf profiling on a 39,561-block book, indexing Conductor's `place` reduced phone "leave out" corrections from 381–424 s to 3.0 s. The modular Android app is currently source-only; the earlier single-module `whisper-book` prototype remains available with its v0.1 debug-signed test APK, and its case page keeps four Compose prototype screenshots (Now Playing, Read Along, Voice Cast, Library).
 
-Wattch Core provides Linux energy traces for command-line, Python, and VS Code workflows. The portfolio links to its source and documentation. Its case page shows two screenshots: dry-run output from a deterministic test scenario, and the Energy Tests surface rendered from a deterministic demo run with synthetic values; both illustrate the workflow, not physical hardware energy. The portfolio's rendering estimate is not a hardware energy measurement either.
+Wattch measures software energy on Linux, NVIDIA and macOS: one small privileged daemon reads the counters, and command-line, library (Python, Java, JavaScript, Go) and VS Code clients ask it without privileges. The readings in its case page demo are invented and labelled that way.
 
 The portfolio does not make general cross-device battery, thermal, or TTS voice-quality claims for Whisperbook (hardware timings are tied to the measured devices and packs), nor does it provide a reproducible Wattch daemon overhead comparison against a native C RAPL reader. Use the linked project documentation for version-specific capabilities and evidence. Links to PowerAPI organization repositories (pyRAPL, pyJoules) do not attribute all organization work to one contributor.
 
 ## Portfolio
 
-- [Homepage](https://chakibbelgaid.com/): The guided reading, from the opening sketch to contact.
-- [Reading view](https://chakibbelgaid.com/?view=read): The same content with still images and no live renderer, for bots, accessibility, and low-end computers.
-- [Selected work](https://chakibbelgaid.com/?view=read#work): BP Log, Whisperbook, pyRAPL, pyJoules & Wattch, and, separately labelled as professional work, MCQ Scan.
-- [BP Log](https://chakibbelgaid.com/?view=read#bplog): Offline blood-pressure display reading from a photo, in the browser; shown in the garden as a heart with a pulse trace.
-- [Whisperbook](https://chakibbelgaid.com/?view=read#whisperbook): On-device audiobooks on Android; shown as the reading pavilion.
-- [pyRAPL, pyJoules & Wattch](https://chakibbelgaid.com/?view=read#energy-tools): Energy measurement a developer can inspect; shown as the observatory. The legacy `#wattch` fragment lands here.
-- [MCQ Scan](https://chakibbelgaid.com/?view=read#mcq-scan): Professional work as Lead AI Engineer, 2024–present; shown as the workshop.
-- [About](https://chakibbelgaid.com/?view=read#about): Career and software energy research, with the CV.
-- [From the notebook](https://chakibbelgaid.com/?view=read#workshop): Smaller public experiments, inside About.
-- [Contact](https://chakibbelgaid.com/?view=read#contact): Public email and social links.
+- [Homepage](https://chakibbelgaid.com/) ([French](https://chakibbelgaid.com/fr/)): the valley and its seven towns.
+- [Wattch](https://chakibbelgaid.com/#wattch) and [pyRAPL and pyJoules](https://chakibbelgaid.com/#pyjoules): software energy measurement; the observatory.
+- [Whisperbook](https://chakibbelgaid.com/#whisperbook) and [phone experiments](https://chakibbelgaid.com/#decoding): on-device audiobooks on Android; the town of books.
+- [BP Log](https://chakibbelgaid.com/#bplog): blood-pressure display reading from a photo, offline; the reading garden.
+- [Leastward](https://chakibbelgaid.com/#leastward): permissions for AI agents, started at MCQ Scan as AgentDiet; the three gates.
+- [Areobot](https://chakibbelgaid.com/#areobot) and [Innovation engine](https://chakibbelgaid.com/#innovation): board and card games; the red quarter.
+- [Borrowed Wings](https://chakibbelgaid.com/#wings) and [Borrowed Shapes](https://chakibbelgaid.com/#shapes): two small games; the pop-up valley.
+- [Contact](https://chakibbelgaid.com/#contact): email and social links; the greenhouse.
+- [Writing](https://chakibbelgaid.com/writing/): measurements, experiments and things that didn't work ([RSS](https://chakibbelgaid.com/writing/rss.xml)).
+- [Circuitmaze](https://chakibbelgaid.com/#circuitmaze): Can a game find the level that fits you? My master's thesis, in Algiers in 2017, was about games that teach, and how to tell what a player has understood. Too easy is boring and too hard is stressful, so I put the levels in a tree. You start in the middle. Pass, and the next one is harder. Miss, and it's easier.
+- [Funecs](https://chakibbelgaid.com/#funecs): Would you change your phone contract to play a game? I co-founded Funecs, a small studio in Algeria that made advertising games, and was its CTO from 2014 to 2018. We won Ooredoo's T-Start competition in 2014, then made AquaRings and Get the 7 with the operator, in Unity.
+- [Where the tokens go in verified code: Rattle's zlib, measured](https://chakibbelgaid.com/writing/rattle-zlib-tokens/): In the verified zlib that ships with Anthropic's Rattle, proofs are 58% of the text and the executable code is 13.5%. Making verified AI-written code cheap to generate is a proof problem, not a code problem.
 
 ## Case studies
 
-- [Whisperbook Android](https://chakibbelgaid.com/work/whispbook/) ([French](https://chakibbelgaid.com/fr/work/whispbook/)): Architecture, decisions, reliability and status of the Android app, with screenshots and the optional browser illustrations. The slug predates the separate web studio; this page is about the Android app.
-- [Wattch Core](https://chakibbelgaid.com/work/wattch/) ([French](https://chakibbelgaid.com/fr/work/wattch/)): The measurement spine and its workflows, with the two labelled screenshots.
-- [MCQ Scan](https://chakibbelgaid.com/work/mcq-scan/) ([French](https://chakibbelgaid.com/fr/work/mcq-scan/)): Professional work, text only; client source, screenshots and datasets are not public.
+- [Whisperbook](https://chakibbelgaid.com/work/whispbook/) ([French](https://chakibbelgaid.com/fr/work/whispbook/)): how the Android reader decides who is speaking, its measurements on real phones, and what it can't claim.
+- [Wattch](https://chakibbelgaid.com/work/wattch/) ([French](https://chakibbelgaid.com/fr/work/wattch/)): one privileged daemon, unprivileged clients, and how energy counters add up.
+- [MCQ Scan](https://chakibbelgaid.com/work/mcq-scan/) ([French](https://chakibbelgaid.com/fr/work/mcq-scan/)): professional work on an agent platform; client source, setups and datasets are not public.
 
 ## Projects and evidence
 
@@ -93,7 +95,7 @@ At Inria (2022–2024), with Qarnot Computing as the industrial partner, I adapt
 
 I co-founded a serious-games advertising startup, led six employees and two interns, and delivered two Unity games after winning Ooredoo T-Start in 2014. Our 2016 national campaign attracted more than 300,000 unique subscriber numbers.
 
-I coordinate a two-person technical team under the CTO, across multi-agent workflows, APIs, interfaces, and deployment. A dependency graph, smaller-model routing, and caching reduced end-to-end workflow processing time by 60% in internal measurements.
+I coordinate a two-person technical team and share the work with other colleagues and the CTO, across multi-agent workflows, APIs, interfaces, and deployment. In Store Chat, a dependency graph, smaller-model routing, and caching reduced the time from request to result by 60% in internal measurements.
 
 Python is my strongest language. I build APIs and AI workflows with FastAPI, Django, Pydantic, React, and TypeScript, and deliver with Docker, GitHub Actions, and GCP.
 
