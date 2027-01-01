@@ -4,6 +4,6 @@ Published at https://chakibbelgaid.com/ using GitHub Pages.
 
 Automatically built from [Living Notebook](https://github.com/chakib-belgaid/living-notebook-portfolio) on pushes to main.
 
-Source commit: https://github.com/chakib-belgaid/living-notebook-portfolio/commit/2e2a0cd237fbf1854ae32d5241acf9ce08be3dd5
+Source commit: https://github.com/chakib-belgaid/living-notebook-portfolio/commit/2a79afdc78ee7cd277b98eb7a95915de5e662547
 
 Existing case-study, evidence, and resume URLs are retained. The previous website remains in Git history for rollback.
